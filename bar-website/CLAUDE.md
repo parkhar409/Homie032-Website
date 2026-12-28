@@ -67,8 +67,12 @@ screenshot — replace with the original file when I get it).
 
 ## Infrastructure decisions
 - Zero-cost goal: only expense should be the domain.
-- Hosting: Cloudflare Pages (free, commercial use allowed). NOT Vercel Hobby — its terms
-  are non-commercial only, and this is a business site.
+- Hosting: Cloudflare Workers with static assets (free, commercial use allowed). Harrison's
+  dashboard no longer offers Pages for Git repos, so it's a Worker named `homie032-website`
+  built from GitHub on every push to main: deploy command `npx wrangler deploy`, no build
+  command. Config: `wrangler.json` at the repo root (assets dir `./bar-website`);
+  `bar-website/.assetsignore` keeps CLAUDE.md / README.md off the live site. NOT Vercel
+  Hobby — its terms are non-commercial only, and this is a business site.
 - Domain: register under the friend's account, not mine. .com → buy on Cloudflare
   Registrar (cheapest, DNS automatic). .kr / .co.kr → Cloudflare doesn't sell these;
   buy at Gabia/Whois/Cafe24 and point nameservers to Cloudflare. Check renewal price.
@@ -86,7 +90,7 @@ screenshot — replace with the original file when I get it).
 ## Deploy checklist
 1. Get real info from the friend (name, menu/prices, hours, address, original photos/logo).
 2. Clean up code (inline styles → CSS file is optional), convert photos to WebP.
-3. GitHub repo → connect to Cloudflare Pages (no build command, output dir `/`).
+3. GitHub repo → Cloudflare Workers (see Hosting above; `wrangler.json` already in the repo).
 4. Buy domain (friend's account) → add custom domain in Pages (HTTPS is automatic).
 5. OG meta tags with absolute image URL so KakaoTalk/Instagram link previews look good.
 6. Register with 네이버 서치어드바이저 (ownership + sitemap) and Google Search Console.
