@@ -31,8 +31,9 @@ screenshot — replace with the original file when I get it).
   네이버 지도 / 카카오맵 / 인스타그램 buttons) → footer (미성년자 주류 판매 금지 notice).
 - Primary CTA was meant to be 네이버 예약, but the listing has no booking set up yet, so the nav
   CTA is Call to Book (tel:). Swap in the 네이버 예약 link once the friend enables it.
-- Hero links are round logo buttons: Naver (green N, opens the place) and Instagram (brand
-  gradient glyph), each with a screen-reader label. The Visit section's 네이버 지도 / 카카오맵 /
+- Hero links are round logo buttons (Naver N, Instagram glyph) in the site's accent: transparent
+  with an amber outline and amber icon, filling amber with a dark icon on hover — not brand
+  colors (Harrison's call). Each has a screen-reader label. The Visit section's 네이버 지도 / 카카오맵 /
   인스타그램 buttons stay as Korean text buttons.
 - Hero copy was written as a placeholder; the friend may change it.
 - Photos: use only, and all of, the bar's own photos from its Naver listing (8 business-uploaded
