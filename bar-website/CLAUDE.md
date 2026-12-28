@@ -33,6 +33,11 @@ screenshot — replace with the original file when I get it).
   CTA is 전화 예약 (tel:) and the hero's primary button opens the Naver place. Swap in the
   네이버 예약 link once the friend enables it.
 - Hero copy was written as a placeholder; the friend may change it.
+- Photos: use only, and all of, the bar's own photos from its Naver listing (8 business-uploaded
+  images: 7 in the photo strip + 1 in the menu-image slot; no visitor review photos). Hero = lamp
+  on the counter; About = staff in logo shirts + B&W "Behind the bar" strip (3 setup shots);
+  Space = beer + lamp feature, front glass at night, counter + stools. If the listing gets new
+  photos, re-pull them rather than adding photos from elsewhere.
 
 ## Animations (all pure CSS scroll-driven, no JS — keep it that way if possible)
 - Intro: full-screen white stage with the logo (the logo's white circle blends into it) and
