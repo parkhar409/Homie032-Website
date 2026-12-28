@@ -5,7 +5,7 @@ so you don't need to re-ask. Read it together with README.md.
 
 ## What this is
 A website for a friend's newly opened draft-beer bar in South Korea. I (Harrison) am
-building it for free as a favor. The bar name, menu, prices, address and hours are not
+building it for free as a favor. The bar is called **Homie032**. Menu, prices, address and hours are not
 known yet — they appear as `[대괄호]` placeholders in index.html. Site copy is Korean;
 talk to me in English or Korean.
 
@@ -29,9 +29,10 @@ screenshot — replace with the original file when I get it).
 - Hero copy was written as a placeholder; the friend may change it.
 
 ## Animations (all pure CSS scroll-driven, no JS — keep it that way if possible)
-- Intro: logo fades in on load, then on scroll splits into a 3×3 grid of pieces that fly
-  outward (center piece scales up) and reassembles when scrolling back up.
-  `#intro` (sticky, ~220vh) + `.lp` pieces using `--dx/--dy/--r/--s` custom props.
+- Intro: full-screen white stage with the logo (the logo's white circle blends into it) and
+  "Homie032"; logo fades in on load, then the whole white stage fades out on scroll into the
+  dark site, and back in when scrolling up. `#intro` (~220vh) + sticky `.intro-stage`.
+  (Replaced an earlier 3×3 logo-split animation at Harrison's request.)
 - Beer glass fixed bottom-right: fills from empty to full with page scroll progress,
   drains when scrolling up; foam appears after the first bit of fill; small rising bubbles.
 - Hero photo slow parallax/zoom + darkening on scroll; sections and menu rows rise in;

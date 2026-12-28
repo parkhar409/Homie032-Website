@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>[바 이름]</title>
+<title>Homie032</title>
 <meta name="description" content="[동네]의 작은 생맥주 바.">
-<meta property="og:title" content="[바 이름]">
+<meta property="og:title" content="Homie032">
 <meta property="og:description" content="[동네]의 작은 생맥주 바.">
 <meta property="og:image" content="images/hero.jpg">
 <link rel="icon" href="images/logo.png">
@@ -14,7 +14,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
 <style>
 body{margin:0;background:#0E0D0B;word-break:keep-all;-webkit-text-size-adjust:100%}
-.lp{position:absolute;inset:0;background:url('images/logo.png') center/100% 100% no-repeat}
 .footer-in{padding-right:128px!important}
 .map-ph{background-color:#1D1A14;background-image:linear-gradient(rgba(237,230,216,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(237,230,216,.045) 1px,transparent 1px);background-size:44px 44px}
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
@@ -65,7 +64,8 @@ a{color:#E2B06E}a:hover{color:#F3CE96}
 .bub:nth-child(3){animation-delay:1.8s}
 }
 @media (max-width: 640px){.beer{transform:scale(.72);transform-origin:100% 100%}}
-@keyframes dc-spread{to{transform:translate(calc(var(--dx) * 107%), calc(var(--dy) * 107%)) rotate(var(--r)) scale(var(--s));opacity:0}}
+@keyframes dc-stage-out{to{opacity:0}}
+@keyframes dc-glass-in{from{opacity:0}}
 @keyframes dc-fadeout{to{opacity:0;transform:translateY(-24px)}}
 @keyframes dc-logo-in{from{opacity:0;transform:scale(.86)}}
 @keyframes dc-hint{50%{transform:translateY(6px)}}
@@ -73,8 +73,10 @@ a{color:#E2B06E}a:hover{color:#F3CE96}
 .logo-wrap{animation:dc-logo-in 1.2s cubic-bezier(.2,.7,.2,1) both}
 .intro-hint{animation:dc-hint 1.8s ease-in-out infinite}
 @supports (animation-timeline: view()){
+body{timeline-scope:--intro}
 #intro{view-timeline:--intro block}
-.lp{animation:dc-spread linear both;animation-timeline:--intro;animation-range:contain 0% contain 85%}
+.beer{animation:dc-glass-in linear both;animation-timeline:--intro;animation-range:contain 45% contain 90%}
+.intro-stage{animation:dc-stage-out linear both;animation-timeline:--intro;animation-range:contain 10% contain 85%}
 .intro-fade{animation:dc-fadeout linear both;animation-timeline:--intro;animation-range:contain 0% contain 22%}
 }
 }
@@ -99,7 +101,7 @@ a{color:#E2B06E}a:hover{color:#F3CE96}
 
 <header style="position: absolute; top: min(220vh, 1800px); left: 0; right: 0; z-index: 2">
 <nav class="nav" style="max-width: 1280px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#top" style="font-family: 'Nanum Myeongjo', serif; font-weight: 800; font-size: 22px; letter-spacing: 0.08em; color: #EDE6D8; text-decoration: none">[바 이름]</a>
+<a href="#top" style="font-family: 'Nanum Myeongjo', serif; font-weight: 800; font-size: 22px; letter-spacing: 0.08em; color: #EDE6D8; text-decoration: none">Homie032</a>
 <div class="nav-links" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
 <a href="#about" style="color: #EDE6D8; text-decoration: none">소개</a>
 <a href="#menu" style="color: #EDE6D8; text-decoration: none">메뉴</a>
@@ -111,21 +113,11 @@ a{color:#E2B06E}a:hover{color:#F3CE96}
 </header>
 
 <section id="intro" style="height: min(220vh, 1800px); position: relative">
-<div style="position: sticky; top: 0; height: min(100vh, 900px); overflow: clip; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px">
-<div class="logo-wrap" role="img" aria-label="[바 이름] 로고: 맥주와 병을 든 다섯 친구 일러스트" style="position: relative; width: min(60vmin, 440px); aspect-ratio: 1 / 1">
-<div class="lp" style="clip-path: inset(0 66.27% 66.27% 0); transform-origin: 16.67% 16.67%; --dx: -1; --dy: -1; --r: -24deg; --s: 1.2"></div>
-<div class="lp" style="clip-path: inset(0 32.93% 66.27% 32.93%); transform-origin: 50% 16.67%; --dx: 0; --dy: -1.3; --r: 12deg; --s: 1.2"></div>
-<div class="lp" style="clip-path: inset(0 0 66.27% 66.27%); transform-origin: 83.33% 16.67%; --dx: 1; --dy: -1; --r: 28deg; --s: 1.2"></div>
-<div class="lp" style="clip-path: inset(32.93% 66.27% 32.93% 0); transform-origin: 16.67% 50%; --dx: -1.4; --dy: 0; --r: -10deg; --s: 1.2"></div>
-<div class="lp" style="clip-path: inset(32.93% 32.93% 32.93% 32.93%); transform-origin: 50% 50%; --dx: 0; --dy: 0; --r: 0deg; --s: 2.4"></div>
-<div class="lp" style="clip-path: inset(32.93% 0 32.93% 66.27%); transform-origin: 83.33% 50%; --dx: 1.4; --dy: 0; --r: 14deg; --s: 1.2"></div>
-<div class="lp" style="clip-path: inset(66.27% 66.27% 0 0); transform-origin: 16.67% 83.33%; --dx: -1; --dy: 1; --r: 22deg; --s: 1.2"></div>
-<div class="lp" style="clip-path: inset(66.27% 32.93% 0 32.93%); transform-origin: 50% 83.33%; --dx: 0; --dy: 1.3; --r: -16deg; --s: 1.2"></div>
-<div class="lp" style="clip-path: inset(66.27% 0 0 66.27%); transform-origin: 83.33% 83.33%; --dx: 1; --dy: 1; --r: -26deg; --s: 1.2"></div>
-</div>
-<div class="intro-fade" style="display: flex; flex-direction: column; align-items: center; gap: 20px">
-<p style="margin: 0; font-family: 'Nanum Myeongjo', serif; font-weight: 800; font-size: 26px; letter-spacing: 0.12em">[바 이름]</p>
-<p class="intro-hint" style="margin: 0; font-size: 13px; letter-spacing: 0.3em; color: #A89F8C">SCROLL ↓</p>
+<div class="intro-stage" style="position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; background: #FEFEFE; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px">
+<img class="logo-wrap" src="images/logo.png" alt="Homie032 로고: 맥주와 병을 든 다섯 친구 일러스트" style="width: min(60vmin, 440px); aspect-ratio: 1 / 1; display: block">
+<div class="intro-fade" style="display: flex; flex-direction: column; align-items: center; gap: 18px">
+<p style="margin: 0; font-family: 'Nanum Myeongjo', serif; font-weight: 800; font-size: 26px; letter-spacing: 0.12em; color: #0E0D0B">Homie032</p>
+<p class="intro-hint" style="margin: 0; font-size: 13px; letter-spacing: 0.3em; color: #7A7262">SCROLL ↓</p>
 </div>
 </div>
 </section>
@@ -228,7 +220,7 @@ a{color:#E2B06E}a:hover{color:#F3CE96}
 
 <footer style="border-top: 1px solid #2A261E">
 <div class="footer-in" style="max-width: 1280px; margin: 0 auto; padding: 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #A89F8C">
-<span style="font-family: 'Nanum Myeongjo', serif; font-weight: 800; letter-spacing: 0.08em; color: #EDE6D8">[바 이름]</span>
+<span style="font-family: 'Nanum Myeongjo', serif; font-weight: 800; letter-spacing: 0.08em; color: #EDE6D8">Homie032</span>
 <span>미성년자에게는 주류를 판매하지 않습니다.</span>
 </div>
 </footer>
