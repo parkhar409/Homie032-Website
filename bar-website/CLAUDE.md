@@ -50,6 +50,10 @@ screenshot — replace with the original file when I get it).
   photos unveil with clip-path; space photos staggered.
 - Must respect prefers-reduced-motion and degrade to a static page where
   `animation-timeline` is unsupported.
+- Space is a slideshow (scroll-snap track, so it swipes/scrolls without JS) plus a small inline
+  script for arrows, dots, arrow keys and 5s autoplay (only while on screen; pauses on hover/
+  focus; off for reduced motion). This is the one deliberate exception to "no JS".
+- Photo reveals don't zoom: an earlier scale(1.14) made neighbouring photos overlap mid-scroll.
 
 ## Infrastructure decisions
 - Zero-cost goal: only expense should be the domain.

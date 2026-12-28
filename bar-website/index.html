@@ -21,11 +21,20 @@ body{margin:0;background:#0E0D0B;word-break:keep-all;-webkit-text-size-adjust:10
 .about-strip-label{grid-column:1 / -1;margin:0;font-size:13px;letter-spacing:.3em;color:#A89F8C}
 .about-strip img{width:100%;aspect-ratio:16 / 10;object-fit:cover;border-radius:6px;display:block}
 @media (max-width: 760px){.about-strip{grid-template-columns:1fr}}
-.space-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:20px}
-.space-grid img{width:100%;display:block;border-radius:6px;object-fit:cover;box-shadow:0 30px 80px -36px rgba(226,176,110,.28)}
-.space-feature{grid-row:1 / span 2;height:100%;min-height:0;object-position:50% 55%}
-.space-grid img:not(.space-feature){aspect-ratio:16 / 10}
-@media (max-width: 760px){.space-grid{grid-template-columns:1fr}.space-feature{grid-row:auto;height:auto;aspect-ratio:1 / 1}}
+.slideshow{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;border-radius:6px;scrollbar-width:none;box-shadow:0 30px 80px -36px rgba(226,176,110,.28)}
+.slides::-webkit-scrollbar{display:none}
+.slides:focus-visible{outline:2px solid #E2B06E;outline-offset:4px}
+.slide{flex:0 0 100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.slide img{width:100%;aspect-ratio:3 / 2;object-fit:cover;display:block}
+.ss-btn,.ss-dots{display:none}
+.slideshow.ready .ss-btn{display:flex;align-items:center;justify-content:center;position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(237,230,216,.35);background:rgba(14,13,11,.55);color:#EDE6D8;font-size:22px;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,border-color .2s}
+.slideshow.ready .ss-btn:hover{background:rgba(14,13,11,.8);border-color:#E2B06E}
+.ss-prev{left:16px}.ss-next{right:16px}
+.slideshow.ready .ss-dots{display:flex;justify-content:center;gap:10px;margin-top:20px}
+.ss-dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:#3A342A;cursor:pointer;transition:width .3s,background .3s}
+.ss-dots button[aria-current="true"]{width:26px;background:#E2B06E}
+@media (max-width: 760px){.slide img{aspect-ratio:4 / 3}.slideshow.ready .ss-btn{width:40px;height:40px;font-size:18px}.ss-prev{left:10px}.ss-next{right:10px}}
 .map-ph{background-color:#1D1A14;background-image:linear-gradient(rgba(237,230,216,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(237,230,216,.045) 1px,transparent 1px);background-size:44px 44px}
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
 @media (max-width: 640px){
@@ -44,7 +53,7 @@ section h2{font-size:32px!important}
 a{color:#E2B06E}a:hover{color:#F3CE96}
 @keyframes dc-intro{from{opacity:0;transform:translateY(28px)}}
 @keyframes dc-rise{from{opacity:0;transform:translateY(56px)}}
-@keyframes dc-unveil{from{clip-path:inset(22% 0 0 0);transform:scale(1.14)}}
+@keyframes dc-unveil{from{clip-path:inset(22% 0 0 0);transform:translateY(32px)}}
 @keyframes dc-drift{to{transform:translateY(16%) scale(1.1)}}
 @keyframes dc-dim{to{background-color:rgba(10,9,7,0.9)}}
 @media (prefers-reduced-motion: no-preference){
@@ -56,10 +65,8 @@ a{color:#E2B06E}a:hover{color:#F3CE96}
 #top{view-timeline:--hero block}
 #top > img{animation:dc-drift linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
 #top > img + div{animation:dc-dim linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
-#about > div > *,#menu h2,#menu h3,#menu h3 ~ div,#menu a,#space h2,#space p,#visit h2,#visit p,#visit a,#visit [data-picture-slot]{animation:dc-rise linear both;animation-timeline:view();animation-range:entry 5% cover 28%}
-#about img,#space img{animation:dc-unveil linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
-#space img:nth-child(2){animation-range:entry 12% cover 55%}
-#space img:nth-child(3){animation-range:entry 24% cover 65%}
+#about > div > *,#menu h2,#menu h3,#menu h3 ~ div,#menu a,#space h2,#space p,#space .slideshow,#visit h2,#visit p,#visit a,#visit [data-picture-slot]{animation:dc-rise linear both;animation-timeline:view();animation-range:entry 5% cover 28%}
+#about img{animation:dc-unveil linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
 }
 }
 @keyframes dc-fill{from{height:0%}}
@@ -202,10 +209,15 @@ body{timeline-scope:--intro}
 <h2 style="margin: 0; font-family: 'Nanum Myeongjo', serif; font-weight: 700; font-size: 44px">Warm wood, low light.</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.9; color: #B9B0A0; max-width: 560px">One long wooden counter, lit only by little bottle lamps. Pull up a stool and settle into the glow.</p>
 </div>
-<div class="space-grid">
-<img class="space-feature" src="images/space-glass.jpg" alt="A draft beer on a coaster beside a green-shaded bottle lamp on the long wooden counter" loading="lazy">
-<img src="images/space-front.jpg" alt="The warm, lamp-lit room seen through the front glass at night" loading="lazy">
-<img src="images/space-counter.jpg" alt="The long wooden counter and bar stools in the dim, lamp-lit room" loading="lazy">
+<div class="slideshow" role="region" aria-roledescription="carousel" aria-label="Photos of the space">
+<div class="slides" tabindex="0" aria-label="Swipe or use arrow keys to see more photos">
+<figure class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><img src="images/space-glass.jpg" alt="A draft beer on a coaster beside a green-shaded bottle lamp on the long wooden counter" style="object-position: 50% 42%"></figure>
+<figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><img src="images/space-front.jpg" alt="The warm, lamp-lit room seen through the front glass at night" style="object-position: 50% 50%" loading="lazy"></figure>
+<figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><img src="images/space-counter.jpg" alt="The long wooden counter and bar stools in the dim, lamp-lit room" style="object-position: 50% 55%" loading="lazy"></figure>
+</div>
+<button type="button" class="ss-btn ss-prev" aria-label="Previous photo">&#8249;</button>
+<button type="button" class="ss-btn ss-next" aria-label="Next photo">&#8250;</button>
+<div class="ss-dots"><button type="button" aria-label="Show photo 1" aria-current="true"></button><button type="button" aria-label="Show photo 2" aria-current="false"></button><button type="button" aria-label="Show photo 3" aria-current="false"></button></div>
 </div>
 </section>
 
@@ -246,5 +258,50 @@ body{timeline-scope:--intro}
 </footer>
 
 </div>
+<script>
+(() => {
+  const ss = document.querySelector('.slideshow');
+  if (!ss) return;
+  const track = ss.querySelector('.slides');
+  const slides = [...track.children];
+  const dots = [...ss.querySelectorAll('.ss-dots button')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, timer = null, visible = false, hovering = false;
+
+  const go = (n) => {
+    i = (n + slides.length) % slides.length;
+    track.scrollTo({ left: slides[i].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  const stop = () => { clearInterval(timer); timer = null; };
+  const start = () => {
+    stop();
+    if (!reduce && visible && !hovering) timer = setInterval(() => go(i + 1), 5000);
+  };
+  const manual = (n) => { go(n); start(); };   // restart the 5s clock after any manual move
+
+  track.addEventListener('scroll', () => {
+    const n = Math.round(track.scrollLeft / track.clientWidth);
+    i = n;
+    dots.forEach((d, k) => d.setAttribute('aria-current', String(k === n)));
+  }, { passive: true });
+
+  ss.querySelector('.ss-prev').addEventListener('click', () => manual(i - 1));
+  ss.querySelector('.ss-next').addEventListener('click', () => manual(i + 1));
+  dots.forEach((d, k) => d.addEventListener('click', () => manual(k)));
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); manual(i + 1); }
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); manual(i - 1); }
+  });
+
+  ss.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovering = true; stop(); } });
+  ss.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hovering = false; start(); } });
+  track.addEventListener('touchstart', start, { passive: true });
+  ss.addEventListener('focusin', stop);
+  ss.addEventListener('focusout', start);
+
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }, { threshold: 0.4 }).observe(ss);
+  ss.classList.add('ready');
+})();
+</script>
 </body>
 </html>
