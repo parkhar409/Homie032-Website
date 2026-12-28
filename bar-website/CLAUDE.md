@@ -58,6 +58,10 @@ screenshot — replace with the original file when I get it).
   photos unveil with clip-path; space photos staggered.
 - Must respect prefers-reduced-motion and degrade to a static page where
   `animation-timeline` is unsupported.
+- Scroll-driven animations may only animate transform and opacity (GPU-friendly). Animating
+  height or background-color made the browser redo layout/paint on every scroll frame and
+  skip frames: the beer glass now fills by sliding the liquid up (translateY), and the hero
+  darkens via the opacity of a solid overlay (0.611 x 0.9 = the original 0.55).
 - Space is a slideshow: centred photo with faded, smaller neighbours peeking at the sides; it
   loops endlessly in the direction you move (copies of the end photos at each end, swapped
   invisibly), with arrows, dots, arrow keys, swipe/drag, tap-a-side-photo, and 5s autoplay
