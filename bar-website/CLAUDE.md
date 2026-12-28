@@ -5,7 +5,7 @@ so you don't need to re-ask. Read it together with README.md.
 
 ## What this is
 A website for a friend's newly opened draft-beer bar in South Korea. I (Harrison) am
-building it for free as a favor. The bar is called **Homie032** (Korean listing: 호미032).
+building it for free as a favor. The bar is called **homie032** (always lowercase) (Korean listing: 호미032).
 Real details come from its Naver place listing (https://naver.me/GtYfdrew, place id 3508655249):
 인천 미추홀구 매소홀로 262 1층 1062호 (학익동), 매일 17:30–01:00, 0507-1324-3086,
 Instagram @_homie032. The menu in index.html mirrors that listing — if the listing changes,
@@ -27,7 +27,7 @@ screenshot — replace with the original file when I get it).
   accent amber #E2B06E (from the lamp glow).
 - Fonts: Nanum Myeongjo (headings), Noto Sans KR (body), via Google Fonts.
 - Sections in order: logo intro → hero photo ("Lights down, glass up.") → 소개 → 메뉴
-  (생맥주 / 위스키·칵테일 / 안주) → 공간 (3 photos) → 오시는 길 (hours, address, map,
+  (생맥주 / 위스키·칵테일 / 안주) → 공간 ("Warm wood, low light." — wood + lamp-glow photos from the bar's own Naver listing, one large feature + two) → 오시는 길 (hours, address, map,
   네이버 지도 / 카카오맵 / 인스타그램 buttons) → footer (미성년자 주류 판매 금지 notice).
 - Primary CTA was meant to be 네이버 예약, but the listing has no booking set up yet, so the nav
   CTA is 전화 예약 (tel:) and the hero's primary button opens the Naver place. Swap in the
@@ -36,7 +36,7 @@ screenshot — replace with the original file when I get it).
 
 ## Animations (all pure CSS scroll-driven, no JS — keep it that way if possible)
 - Intro: full-screen white stage with the logo (the logo's white circle blends into it) and
-  "Homie032"; logo fades in on load, then the whole white stage fades out on scroll into the
+  "homie032"; logo fades in on load, then the whole white stage fades out on scroll into the
   dark site, and back in when scrolling up. `#intro` (~220vh) + sticky `.intro-stage`.
   (Replaced an earlier 3×3 logo-split animation at Harrison's request.)
 - Beer glass fixed bottom-right: fills from empty to full with page scroll progress,
