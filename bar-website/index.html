@@ -61,6 +61,7 @@ section h2{font-size:32px!important}
 a{color:#E2B06E}a:hover{color:#F3CE96}
 @keyframes dc-intro{from{opacity:0;transform:translateY(28px)}}
 @keyframes dc-rise{from{opacity:0;transform:translateY(56px)}}
+@keyframes dc-fade{from{opacity:0}}
 @keyframes dc-unveil{from{clip-path:inset(22% 0 0 0);transform:translateY(32px)}}
 @keyframes dc-drift{to{transform:translateY(16%) scale(1.1)}}
 @keyframes dc-dim{to{background-color:rgba(10,9,7,0.9)}}
@@ -75,6 +76,10 @@ a{color:#E2B06E}a:hover{color:#F3CE96}
 #top > img + div{animation:dc-dim linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
 #about > div > *,#menu h2,#menu h3,#menu h3 ~ div,#menu a,#space h2,#space p,#space .slideshow,#visit h2,#visit p,#visit a,#visit [data-picture-slot]{animation:dc-rise linear both;animation-timeline:view();animation-range:entry 5% cover 28%}
 #about img{animation:dc-unveil linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+@media (max-width: 760px), (hover: none){
+#top > img,#top > img + div{animation:none}
+#about img{animation:dc-fade linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+}
 }
 }
 @keyframes dc-fill{from{height:0%}}
@@ -201,7 +206,7 @@ body{timeline-scope:--intro}
 
 <section id="intro" style="height: min(220vh, 1800px); position: relative">
 <div class="intro-stage" style="position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; background: #FEFEFE; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px">
-<img class="logo-wrap" src="images/logo.png" alt="homie032 logo: an illustration of five friends holding beers and bottles" style="width: min(60vmin, 440px); aspect-ratio: 1 / 1; display: block">
+<img decoding="async" class="logo-wrap" src="images/logo.png" alt="homie032 logo: an illustration of five friends holding beers and bottles" style="width: min(60vmin, 440px); aspect-ratio: 1 / 1; display: block">
 <div class="intro-fade" style="display: flex; flex-direction: column; align-items: center; gap: 18px">
 <p style="margin: 0; font-family: 'Nanum Myeongjo', serif; font-weight: 800; font-size: 26px; letter-spacing: 0.12em; color: #0E0D0B">homie032</p>
 <a href="#top" class="pour-btn">Pour one</a>
@@ -211,7 +216,7 @@ body{timeline-scope:--intro}
 </section>
 
 <section id="top" style="position: relative; height: 760px; overflow: hidden">
-<img src="images/hero.jpg" alt="A green-shaded bottle lamp glowing on the wooden counter, with the bar behind" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 60%">
+<img decoding="async" fetchpriority="high" src="images/hero.jpg" alt="A green-shaded bottle lamp glowing on the wooden counter, with the bar behind" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 60%">
 <div style="position: absolute; inset: 0; background: rgba(10,9,7,0.55)"></div>
 <div style="position: relative; height: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 96px; gap: 24px">
 <p style="margin: 0; font-size: 14px; letter-spacing: 0.3em; color: #E2B06E">DRAFT BEER · BAR</p>
@@ -232,13 +237,13 @@ body{timeline-scope:--intro}
 <p style="margin: 0; font-size: 17px; line-height: 1.9; color: #B9B0A0">A place you can drop into alone on the way home, where the conversation runs back and forth across the counter.</p>
 </div>
 <div style="flex: 1 1 420px">
-<img src="images/about-crew.jpg" alt="Two bartenders in homie032 logo T-shirts working behind the bar" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 50%; border-radius: 6px; display: block">
+<img decoding="async" src="images/about-crew.jpg" alt="Two bartenders in homie032 logo T-shirts working behind the bar" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 50%; border-radius: 6px; display: block">
 </div>
 <div class="about-strip">
 <p class="about-strip-label">BEHIND THE BAR</p>
-<img src="images/about-wall.jpg" alt="Black-and-white photo: hanging large fabric prints of a city square on the wall" loading="lazy">
-<img src="images/about-frames.jpg" alt="Black-and-white photo: hanging framed photos above the fabric prints" loading="lazy">
-<img src="images/about-kitchen.jpg" alt="Black-and-white photo: a bartender working at the back counter" loading="lazy">
+<img decoding="async" src="images/about-wall.jpg" alt="Black-and-white photo: hanging large fabric prints of a city square on the wall">
+<img decoding="async" src="images/about-frames.jpg" alt="Black-and-white photo: hanging framed photos above the fabric prints">
+<img decoding="async" src="images/about-kitchen.jpg" alt="Black-and-white photo: a bartender working at the back counter">
 </div>
 </section>
 
@@ -281,9 +286,9 @@ body{timeline-scope:--intro}
 </div>
 <div class="slideshow" role="region" aria-roledescription="carousel" aria-label="Photos of the space">
 <div class="slides" tabindex="0" aria-label="Swipe or use arrow keys to see more photos">
-<figure class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><img src="images/space-glass.jpg" alt="A draft beer on a coaster beside a green-shaded bottle lamp on the long wooden counter" style="object-position: 50% 42%"></figure>
-<figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><img src="images/space-front.jpg" alt="The warm, lamp-lit room seen through the front glass at night" style="object-position: 50% 50%" loading="lazy"></figure>
-<figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><img src="images/space-counter.jpg" alt="The long wooden counter and bar stools in the dim, lamp-lit room" style="object-position: 50% 55%" loading="lazy"></figure>
+<figure class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><img decoding="async" src="images/space-glass.jpg" alt="A draft beer on a coaster beside a green-shaded bottle lamp on the long wooden counter" style="object-position: 50% 42%"></figure>
+<figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><img decoding="async" src="images/space-front.jpg" alt="The warm, lamp-lit room seen through the front glass at night" style="object-position: 50% 50%"></figure>
+<figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><img decoding="async" src="images/space-counter.jpg" alt="The long wooden counter and bar stools in the dim, lamp-lit room" style="object-position: 50% 55%"></figure>
 </div>
 <button type="button" class="ss-btn ss-prev" aria-label="Previous photo">&#8249;</button>
 <button type="button" class="ss-btn ss-next" aria-label="Next photo">&#8250;</button>
@@ -316,7 +321,7 @@ body{timeline-scope:--intro}
 <a href="https://www.instagram.com/_homie032/" target="_blank" rel="noopener" style="border: 1px solid #5A5244; color: #EDE6D8; text-decoration: none; font-size: 15px; padding: 13px 21px; border-radius: 999px">인스타그램</a>
 </div>
 </div>
-<div data-picture-slot class="map-ph" style="flex: 1 1 480px; min-height: 420px; border: 1px solid #3A342A; border-radius: 6px; position: relative; overflow: hidden"><iframe title="호미032 위치 지도" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=126.6484%2C37.4422%2C126.6564%2C37.4462&amp;layer=mapnik&amp;marker=37.4442269%2C126.652396" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: invert(.9) hue-rotate(180deg) saturate(.6) brightness(.95)"></iframe></div>
+<div data-picture-slot class="map-ph" style="flex: 1 1 480px; min-height: 420px; border: 1px solid #3A342A; border-radius: 6px; position: relative; overflow: hidden"><iframe title="호미032 위치 지도" src="https://www.openstreetmap.org/export/embed.html?bbox=126.6484%2C37.4422%2C126.6564%2C37.4462&amp;layer=mapnik&amp;marker=37.4442269%2C126.652396" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: invert(.9) hue-rotate(180deg) saturate(.6) brightness(.95)"></iframe></div>
 </div>
 </section>
 
@@ -374,7 +379,6 @@ body{timeline-scope:--intro}
   const copy = (el) => {
     const c = el.cloneNode(true);
     c.classList.add('clone'); c.setAttribute('aria-hidden', 'true');
-    c.querySelector('img').loading = 'eager';
     return c;
   };
   track.append(copy(real[n - 2]), copy(real[n - 1]), ...real, copy(real[0]), copy(real[1]));
@@ -417,16 +421,18 @@ body{timeline-scope:--intro}
   });
 
   // Swipe / drag; a tap on a faded side photo brings it to the centre
-  let downX = null, dx = 0, dragged = false;
+  let downX = null, downY = 0, dx = 0, dragged = false;
   view.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    downX = e.clientX; dx = 0; dragged = false;
+    downX = e.clientX; downY = e.clientY; dx = 0; dragged = false;
     try { view.setPointerCapture(e.pointerId); } catch (_) {}
   });
   view.addEventListener('pointermove', (e) => {
     if (downX === null) return;
     dx = e.clientX - downX;
-    if (!dragged && Math.abs(dx) > 6) { dragged = true; view.classList.add('dragging'); track.classList.add('no-anim'); stop(); }
+    const dy = e.clientY - downY;
+    if (!dragged && Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { downX = null; return; }  // vertical scroll: ignore
+    if (!dragged && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) { dragged = true; view.classList.add('dragging'); track.classList.add('no-anim'); stop(); }
     if (dragged) paint(baseX() + dx);
   });
   const release = (e) => {
@@ -435,7 +441,8 @@ body{timeline-scope:--intro}
     view.classList.remove('dragging');
     if (dragged) {
       track.classList.remove('no-anim');
-      const step = Math.abs(dx) > view.clientWidth * 0.12 ? (dx < 0 ? 1 : -1) : 0;
+      const cancelled = e && e.type === 'pointercancel';
+      const step = !cancelled && Math.abs(dx) > view.clientWidth * 0.12 ? (dx < 0 ? 1 : -1) : 0;
       if (step) manualBy(step); else { render(true); start(); }
     } else if (e && e.type === 'pointerup') {
       const hit = document.elementFromPoint(e.clientX, e.clientY);

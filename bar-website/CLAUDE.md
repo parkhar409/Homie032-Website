@@ -64,6 +64,10 @@ screenshot — replace with the original file when I get it).
   (only while on screen; pauses on hover/focus; off for reduced motion). Small inline script;
   without JS it falls back to a plain scroll-snap strip. A deliberate exception to "no JS".
 - Photo reveals don't zoom: an earlier scale(1.14) made neighbouring photos overlap mid-scroll.
+- Phones / touch screens (max-width 760px or hover:none): no hero drift and no photo wipe-ins,
+  only a soft opacity fade — address-bar resizing made those image animations jump. Photos are
+  not lazy-loaded (page is ~1 MB) so slideshow photos never pop in mid-slide.
+- Slideshow swipe only starts on a clearly sideways move; a browser-cancelled touch snaps back.
 
 ## Infrastructure decisions
 - Zero-cost goal: only expense should be the domain.
