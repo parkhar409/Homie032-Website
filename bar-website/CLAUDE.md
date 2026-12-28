@@ -44,6 +44,11 @@ screenshot — replace with the original file when I get it).
   "homie032"; logo fades in on load, then the whole white stage fades out on scroll into the
   dark site, and back in when scrolling up. `#intro` (~220vh) + sticky `.intro-stage`.
   (Replaced an earlier 3×3 logo-split animation at Harrison's request.)
+- "Pour one" button on the logo screen: plays a full-screen line-drawn tap filling a pint (amber
+  beer, foam, bubbles), then the screen dims to the site's dark color ("lights down"), jumps to
+  the hero behind it and fades out (~3.5s; scrolling locked meanwhile). Time-based CSS keyframes
+  under `.pour.on`, triggered by a small inline script. Reduced motion: jumps straight to the
+  hero. Without JS the button is a plain #top link. Scrolling past the logo still fades it.
 - Beer glass fixed bottom-right: fills from empty to full with page scroll progress,
   drains when scrolling up; foam appears after the first bit of fill; small rising bubbles.
 - Hero photo slow parallax/zoom + darkening on scroll; sections and menu rows rise in;

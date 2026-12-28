@@ -87,6 +87,35 @@ a{color:#E2B06E}a:hover{color:#F3CE96}
 @keyframes dc-fadeout{to{opacity:0;transform:translateY(-24px)}}
 @keyframes dc-logo-in{from{opacity:0;transform:scale(.86)}}
 @keyframes dc-hint{50%{transform:translateY(6px)}}
+.pour-btn{display:inline-block;margin-top:6px;background:#0E0D0B;color:#FEFEFE!important;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:.08em;padding:14px 30px;border-radius:999px;transition:background .2s,transform .2s}
+.pour-btn:hover{background:#2A261E;transform:translateY(-1px)}
+.pour-btn:focus-visible{outline:2px solid #E2B06E;outline-offset:3px}
+.pour{position:fixed;inset:0;z-index:50;background:#FEFEFE;display:flex;align-items:center;justify-content:center;transition:opacity .7s ease}
+.pour[hidden]{display:none}
+.pour.out{opacity:0}
+.pour svg{width:clamp(210px,46vmin,300px);height:auto;overflow:visible}
+.pour .ink{stroke:#1A1814}
+.pour .ink-fill{fill:#FEFEFE}
+.pour .tap-handle{transform-box:view-box;transform-origin:100px 18px}
+.pour .stream{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)}
+.pour .liquid{transform:translateY(292px)}
+.pour.on svg{animation:pour-in .45s cubic-bezier(.2,.7,.2,1) both}
+.pour.on .tap-handle{animation:pour-handle 2.75s ease-in-out .35s both}
+.pour.on .stream{animation:pour-stream 2.5s linear .6s both}
+.pour.on .liquid{animation:pour-fill 2.2s cubic-bezier(.45,.05,.35,1) .75s both}
+.pour.on .pour-bub{animation:dc-bub 1.4s ease-in .9s infinite}
+.pour.on .pour-bub:nth-child(4){animation-delay:1.3s}
+.pour.on .pour-bub:nth-child(5){animation-delay:1.7s}
+.pour.on{animation:pour-dark .5s ease 3s both}
+.pour.on .ink{animation:pour-ink .5s ease 3s both}
+.pour.on .ink.ink-fill{animation:pour-ink-both .5s ease 3s both}
+@keyframes pour-in{from{opacity:0;transform:translateY(18px)}}
+@keyframes pour-handle{0%{transform:rotate(0)}12%{transform:rotate(30deg)}84%{transform:rotate(30deg)}96%,100%{transform:rotate(0)}}
+@keyframes pour-stream{0%{transform:scaleY(0)}8%{transform:scaleY(1)}90%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+@keyframes pour-fill{from{transform:translateY(292px)}to{transform:translateY(150px)}}
+@keyframes pour-dark{to{background-color:#0E0D0B}}
+@keyframes pour-ink{to{stroke:#EDE6D8}}
+@keyframes pour-ink-both{to{stroke:#EDE6D8;fill:#0E0D0B}}
 @media (prefers-reduced-motion: no-preference){
 .logo-wrap{animation:dc-logo-in 1.2s cubic-bezier(.2,.7,.2,1) both}
 .intro-hint{animation:dc-hint 1.8s ease-in-out infinite}
@@ -102,6 +131,32 @@ body{timeline-scope:--intro}
 </head>
 <body>
 <div style="background: #0E0D0B; color: #EDE6D8; font-family: 'Noto Sans KR', system-ui, sans-serif; min-height: 100vh">
+
+<div class="pour" aria-hidden="true" hidden>
+<svg viewBox="0 0 200 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<clipPath id="pour-glass"><path d="M57.5 132 L142.5 132 L134 273 L66 273 Z"/></clipPath>
+<linearGradient id="pour-beer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0B347"/><stop offset="1" stop-color="#C9821F"/></linearGradient>
+</defs>
+<rect class="ink ink-fill" x="80" y="-600" width="40" height="622" stroke-width="3"/>
+<g class="tap-handle"><rect class="ink ink-fill" x="93" y="-34" width="14" height="52" rx="7" stroke-width="3"/><circle class="ink" cx="100" cy="-22" r="2.5" stroke-width="2"/></g>
+<rect class="ink ink-fill" x="62" y="16" width="76" height="22" rx="6" stroke-width="3"/>
+<path class="ink" d="M100 38 V56" stroke-width="3"/>
+<rect class="ink ink-fill" x="93" y="54" width="14" height="10" rx="2" stroke-width="3"/>
+<rect class="stream" x="98" y="64" width="4" height="209" fill="#E2A64A"/>
+<g clip-path="url(#pour-glass)">
+<g class="liquid">
+<rect x="50" y="0" width="100" height="200" fill="url(#pour-beer)"/>
+<rect x="50" y="-14" width="100" height="16" rx="4" fill="#FFF8EC"/>
+<circle class="pour-bub" cx="80" cy="95" r="2" fill="#FFE6B0"/>
+<circle class="pour-bub" cx="112" cy="75" r="1.6" fill="#FFE6B0"/>
+<circle class="pour-bub" cx="96" cy="110" r="1.8" fill="#FFE6B0"/>
+</g>
+</g>
+<path class="ink" d="M55 130 H145 L136 275 H64 Z" stroke-width="3"/>
+<path class="ink glint" d="M66 142 L72 262" stroke-width="2" opacity=".35"/>
+</svg>
+</div>
 
 <div class="beer" aria-hidden="true" style="position: fixed; right: 32px; bottom: 32px; width: 64px; height: 108px; z-index: 5; pointer-events: none">
 <div style="position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%); background: rgba(237,230,216,0.07)">
@@ -135,7 +190,8 @@ body{timeline-scope:--intro}
 <img class="logo-wrap" src="images/logo.png" alt="homie032 logo: an illustration of five friends holding beers and bottles" style="width: min(60vmin, 440px); aspect-ratio: 1 / 1; display: block">
 <div class="intro-fade" style="display: flex; flex-direction: column; align-items: center; gap: 18px">
 <p style="margin: 0; font-family: 'Nanum Myeongjo', serif; font-weight: 800; font-size: 26px; letter-spacing: 0.12em; color: #0E0D0B">homie032</p>
-<p class="intro-hint" style="margin: 0; font-size: 13px; letter-spacing: 0.3em; color: #7A7262">SCROLL ↓</p>
+<a href="#top" class="pour-btn">Pour one</a>
+<p class="intro-hint" style="margin: 0; font-size: 13px; letter-spacing: 0.3em; color: #7A7262">OR SCROLL ↓</p>
 </div>
 </div>
 </section>
@@ -258,6 +314,35 @@ body{timeline-scope:--intro}
 </footer>
 
 </div>
+<script>
+(() => {
+  const btn = document.querySelector('.pour-btn');
+  const pour = document.querySelector('.pour');
+  const hero = document.getElementById('top');
+  if (!btn || !pour || !hero) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let busy = false;
+  const toHero = () => window.scrollTo({ top: hero.getBoundingClientRect().top + scrollY, behavior: 'instant' });
+
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (reduce) { toHero(); return; }          // no animation: just go to the hero
+    if (busy) return;
+    busy = true;
+    pour.hidden = false;
+    pour.classList.remove('on', 'out');
+    void pour.offsetWidth;                      // restart the animations on replay
+    pour.classList.add('on');
+    document.documentElement.style.overflow = 'hidden';
+    setTimeout(() => {                          // glass full + lights down: jump behind the overlay, then fade it
+      document.documentElement.style.overflow = '';
+      toHero();
+      pour.classList.add('out');
+    }, 3550);
+    setTimeout(() => { pour.classList.remove('on', 'out'); pour.hidden = true; busy = false; }, 4300);
+  });
+})();
+</script>
 <script>
 (() => {
   const ss = document.querySelector('.slideshow');
