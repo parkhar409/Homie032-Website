@@ -9,7 +9,8 @@ building it for free as a favor. The bar is called **Homie032** (Korean listing:
 Real details come from its Naver place listing (https://naver.me/GtYfdrew, place id 3508655249):
 인천 미추홀구 매소홀로 262 1층 1062호 (학익동), 매일 17:30–01:00, 0507-1324-3086,
 Instagram @_homie032. The menu in index.html mirrors that listing — if the listing changes,
-update the site. Naver flags its hours as unconfirmed; check them with the friend. Site copy is Korean;
+update the site. Naver flags its hours as unconfirmed; check them with the friend. Site copy is English, except the 오시는 길 (Visit) section, which stays Korean
+(`lang="ko"` on that section) — Harrison's call. Title/og/schema keep 호미032 for Naver search;
 talk to me in English or Korean.
 
 ## The bar (from photos)
@@ -25,7 +26,7 @@ screenshot — replace with the original file when I get it).
   borders #2A261E / #3A342A, text #EDE6D8, body muted #B9B0A0, labels #A89F8C,
   accent amber #E2B06E (from the lamp glow).
 - Fonts: Nanum Myeongjo (headings), Noto Sans KR (body), via Google Fonts.
-- Sections in order: logo intro → hero photo ("불을 낮추고, 한 잔.") → 소개 → 메뉴
+- Sections in order: logo intro → hero photo ("Lights down, glass up.") → 소개 → 메뉴
   (생맥주 / 위스키·칵테일 / 안주) → 공간 (3 photos) → 오시는 길 (hours, address, map,
   네이버 지도 / 카카오맵 / 인스타그램 buttons) → footer (미성년자 주류 판매 금지 notice).
 - Primary CTA was meant to be 네이버 예약, but the listing has no booking set up yet, so the nav
