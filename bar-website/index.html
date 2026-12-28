@@ -30,11 +30,19 @@ body{margin:0;background:#0E0D0B;word-break:keep-all;-webkit-text-size-adjust:10
 .ss-btn,.ss-dots{display:none}
 .slideshow.ready .ss-btn{display:flex;align-items:center;justify-content:center;position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(237,230,216,.35);background:rgba(14,13,11,.55);color:#EDE6D8;font-size:22px;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,border-color .2s}
 .slideshow.ready .ss-btn:hover{background:rgba(14,13,11,.8);border-color:#E2B06E}
-.ss-prev{left:16px}.ss-next{right:16px}
+.ss-prev{left:calc(14% - 24px)}.ss-next{right:calc(14% - 24px)}
+.slideshow.ready .slides{display:block;overflow:hidden;scroll-snap-type:none;border-radius:0;box-shadow:none;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.slideshow.ready .slides.dragging{cursor:grabbing}
+.slides-track{display:flex;gap:20px;transition:transform .7s cubic-bezier(.22,.7,.2,1);will-change:transform}
+.slideshow.ready .slide{flex:0 0 72%;opacity:.28;transform:scale(.92);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.7,.2,1);cursor:pointer}
+.slideshow.ready .slide.is-active{opacity:1;transform:none;cursor:inherit}
+.slideshow.ready .slide img{border-radius:6px;pointer-events:none}
+.slideshow.ready .slide.is-active img{box-shadow:0 30px 80px -36px rgba(226,176,110,.35)}
+.slides-track.no-anim,.slides-track.no-anim .slide{transition:none!important}
 .slideshow.ready .ss-dots{display:flex;justify-content:center;gap:10px;margin-top:20px}
 .ss-dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:#3A342A;cursor:pointer;transition:width .3s,background .3s}
 .ss-dots button[aria-current="true"]{width:26px;background:#E2B06E}
-@media (max-width: 760px){.slide img{aspect-ratio:4 / 3}.slideshow.ready .ss-btn{width:40px;height:40px;font-size:18px}.ss-prev{left:10px}.ss-next{right:10px}}
+@media (max-width: 760px){.slide img{aspect-ratio:4 / 3}.slideshow.ready .ss-btn{width:40px;height:40px;font-size:18px}.ss-prev{left:calc(8% - 20px)}.ss-next{right:calc(8% - 20px)}.slides-track{gap:12px}.slideshow.ready .slide{flex-basis:84%}}
 .map-ph{background-color:#1D1A14;background-image:linear-gradient(rgba(237,230,216,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(237,230,216,.045) 1px,transparent 1px);background-size:44px 44px}
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
 @media (max-width: 640px){
@@ -347,45 +355,100 @@ body{timeline-scope:--intro}
 (() => {
   const ss = document.querySelector('.slideshow');
   if (!ss) return;
-  const track = ss.querySelector('.slides');
-  const slides = [...track.children];
+  const view = ss.querySelector('.slides');
+  const real = [...view.children];
+  const n = real.length;
   const dots = [...ss.querySelectorAll('.ss-dots button')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i = 0, timer = null, visible = false, hovering = false;
 
-  const go = (n) => {
-    i = (n + slides.length) % slides.length;
-    track.scrollTo({ left: slides[i].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+  // Track with two copies at each end, so the strip can keep moving the same way and
+  // quietly reset: [copy n-2, copy n-1, 1 … n, copy 1, copy 2]
+  const track = document.createElement('div');
+  track.className = 'slides-track';
+  const copy = (el) => {
+    const c = el.cloneNode(true);
+    c.classList.add('clone'); c.setAttribute('aria-hidden', 'true');
+    c.querySelector('img').loading = 'eager';
+    return c;
   };
+  track.append(copy(real[n - 2]), copy(real[n - 1]), ...real, copy(real[0]), copy(real[1]));
+  view.append(track);
+  const all = [...track.children];
+  const OFF = 2;
+  all.forEach((el) => el.querySelector('img').draggable = false);
+
+  let pos = OFF, timer = null, visible = false, hovering = false;
+  const baseX = () => view.clientWidth / 2 - (all[pos].offsetLeft + all[pos].offsetWidth / 2);
+  const paint = (x) => { track.style.transform = `translate3d(${x}px,0,0)`; };
+  const render = (animate) => {
+    if (!animate) track.classList.add('no-anim');
+    paint(baseX());
+    all.forEach((el, k) => el.classList.toggle('is-active', k === pos));
+    const r = ((pos - OFF) % n + n) % n;
+    dots.forEach((d, k) => d.setAttribute('aria-current', String(k === r)));
+    if (!animate) { void track.offsetWidth; track.classList.remove('no-anim'); }
+  };
+  const settle = () => {                       // on a copy: swap to the matching real photo, unseen
+    if (pos >= OFF + n) { pos -= n; render(false); }
+    else if (pos < OFF) { pos += n; render(false); }
+  };
+  // No click is ever ignored: if the strip is still on a copy, settle first, then move.
+  const goBy = (d) => { settle(); pos += d; render(!reduce); if (reduce) settle(); };
+  const goTo = (k) => { settle(); if (pos === OFF + k) return; pos = OFF + k; render(!reduce); };
+  track.addEventListener('transitionend', (e) => { if (e.target === track && e.propertyName === 'transform') settle(); });
+
   const stop = () => { clearInterval(timer); timer = null; };
-  const start = () => {
-    stop();
-    if (!reduce && visible && !hovering) timer = setInterval(() => go(i + 1), 5000);
-  };
-  const manual = (n) => { go(n); start(); };   // restart the 5s clock after any manual move
+  const start = () => { stop(); if (!reduce && visible && !hovering) timer = setInterval(() => goBy(1), 5000); };
+  const manualBy = (d) => { goBy(d); start(); };
+  const manualTo = (k) => { goTo(k); start(); };
 
-  track.addEventListener('scroll', () => {
-    const n = Math.round(track.scrollLeft / track.clientWidth);
-    i = n;
-    dots.forEach((d, k) => d.setAttribute('aria-current', String(k === n)));
-  }, { passive: true });
-
-  ss.querySelector('.ss-prev').addEventListener('click', () => manual(i - 1));
-  ss.querySelector('.ss-next').addEventListener('click', () => manual(i + 1));
-  dots.forEach((d, k) => d.addEventListener('click', () => manual(k)));
-  track.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); manual(i + 1); }
-    if (e.key === 'ArrowLeft')  { e.preventDefault(); manual(i - 1); }
+  ss.querySelector('.ss-prev').addEventListener('click', () => manualBy(-1));
+  ss.querySelector('.ss-next').addEventListener('click', () => manualBy(1));
+  dots.forEach((d, k) => d.addEventListener('click', () => manualTo(k)));
+  view.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); manualBy(1); }
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); manualBy(-1); }
   });
+
+  // Swipe / drag; a tap on a faded side photo brings it to the centre
+  let downX = null, dx = 0, dragged = false;
+  view.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    downX = e.clientX; dx = 0; dragged = false;
+    try { view.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  view.addEventListener('pointermove', (e) => {
+    if (downX === null) return;
+    dx = e.clientX - downX;
+    if (!dragged && Math.abs(dx) > 6) { dragged = true; view.classList.add('dragging'); track.classList.add('no-anim'); stop(); }
+    if (dragged) paint(baseX() + dx);
+  });
+  const release = (e) => {
+    if (downX === null) return;
+    downX = null;
+    view.classList.remove('dragging');
+    if (dragged) {
+      track.classList.remove('no-anim');
+      const step = Math.abs(dx) > view.clientWidth * 0.12 ? (dx < 0 ? 1 : -1) : 0;
+      if (step) manualBy(step); else { render(true); start(); }
+    } else if (e && e.type === 'pointerup') {
+      const hit = document.elementFromPoint(e.clientX, e.clientY);
+      const k = all.indexOf(hit && hit.closest('.slide'));
+      if (k > -1 && k !== pos) manualBy(Math.sign(k - pos));
+    }
+  };
+  view.addEventListener('pointerup', release);
+  view.addEventListener('pointercancel', release);
 
   ss.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovering = true; stop(); } });
   ss.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hovering = false; start(); } });
-  track.addEventListener('touchstart', start, { passive: true });
   ss.addEventListener('focusin', stop);
   ss.addEventListener('focusout', start);
-
+  addEventListener('resize', () => render(false));
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }, { threshold: 0.4 }).observe(ss);
+
   ss.classList.add('ready');
+  render(false);
 })();
 </script>
 </body>
