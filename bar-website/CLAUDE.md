@@ -5,8 +5,11 @@ so you don't need to re-ask. Read it together with README.md.
 
 ## What this is
 A website for a friend's newly opened draft-beer bar in South Korea. I (Harrison) am
-building it for free as a favor. The bar is called **Homie032**. Menu, prices, address and hours are not
-known yet — they appear as `[대괄호]` placeholders in index.html. Site copy is Korean;
+building it for free as a favor. The bar is called **Homie032** (Korean listing: 호미032).
+Real details come from its Naver place listing (https://naver.me/GtYfdrew, place id 3508655249):
+인천 미추홀구 매소홀로 262 1층 1062호 (학익동), 매일 17:30–01:00, 0507-1324-3086,
+Instagram @_homie032. The menu in index.html mirrors that listing — if the listing changes,
+update the site. Naver flags its hours as unconfirmed; check them with the friend. Site copy is Korean;
 talk to me in English or Korean.
 
 ## The bar (from photos)
@@ -25,7 +28,9 @@ screenshot — replace with the original file when I get it).
 - Sections in order: logo intro → hero photo ("불을 낮추고, 한 잔.") → 소개 → 메뉴
   (생맥주 / 위스키·칵테일 / 안주) → 공간 (3 photos) → 오시는 길 (hours, address, map,
   네이버 지도 / 카카오맵 / 인스타그램 buttons) → footer (미성년자 주류 판매 금지 notice).
-- Primary CTA is booking via Naver (네이버 예약), secondary is Instagram.
+- Primary CTA was meant to be 네이버 예약, but the listing has no booking set up yet, so the nav
+  CTA is 전화 예약 (tel:) and the hero's primary button opens the Naver place. Swap in the
+  네이버 예약 link once the friend enables it.
 - Hero copy was written as a placeholder; the friend may change it.
 
 ## Animations (all pure CSS scroll-driven, no JS — keep it that way if possible)
@@ -72,5 +77,6 @@ screenshot — replace with the original file when I get it).
 ## Not done yet
 - A separate fixed-width mobile mockup existed in the canvas but was static; the real
   page is responsive, so just make sure index.html looks right at phone width.
-- Map area is an empty placeholder box.
-- All buttons link to `#` anchors — wire up real URLs.
+- Map is an OpenStreetMap iframe (free, no key), CSS-darkened. Swap for a Naver/Kakao map embed
+  if wanted (those need an API key).
+- 소개 section copy is sample text I wrote; the friend should replace it.
