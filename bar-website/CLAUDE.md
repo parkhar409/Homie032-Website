@@ -1,0 +1,75 @@
+# Context for Claude Code
+
+This project started in a claude.ai chat. This file carries over what was decided there,
+so you don't need to re-ask. Read it together with README.md.
+
+## What this is
+A website for a friend's newly opened draft-beer bar in South Korea. I (Harrison) am
+building it for free as a favor. The bar name, menu, prices, address and hours are not
+known yet — they appear as `[대괄호]` placeholders in index.html. Site copy is Korean;
+talk to me in English or Korean.
+
+## The bar (from photos)
+High-ceilinged industrial space: exposed concrete, red sprinkler pipes, U-shaped warm wood
+counter with stainless bar top, black bar stools, a sculpted beer tap tower, cordless
+green-shade bottle lamps on the counter, framed photos + large fabric prints on one wall,
+very dim lighting. Logo: black-and-white hand-drawn illustration of five friends with
+beers and bottles, in a white circle (images/logo.png is cropped from a low-res
+screenshot — replace with the original file when I get it).
+
+## Design decisions (keep these)
+- Dark, low-light mood matching the bar. Colors: background #0E0D0B, alt section #16140F,
+  borders #2A261E / #3A342A, text #EDE6D8, body muted #B9B0A0, labels #A89F8C,
+  accent amber #E2B06E (from the lamp glow).
+- Fonts: Nanum Myeongjo (headings), Noto Sans KR (body), via Google Fonts.
+- Sections in order: logo intro → hero photo ("불을 낮추고, 한 잔.") → 소개 → 메뉴
+  (생맥주 / 위스키·칵테일 / 안주) → 공간 (3 photos) → 오시는 길 (hours, address, map,
+  네이버 지도 / 카카오맵 / 인스타그램 buttons) → footer (미성년자 주류 판매 금지 notice).
+- Primary CTA is booking via Naver (네이버 예약), secondary is Instagram.
+- Hero copy was written as a placeholder; the friend may change it.
+
+## Animations (all pure CSS scroll-driven, no JS — keep it that way if possible)
+- Intro: logo fades in on load, then on scroll splits into a 3×3 grid of pieces that fly
+  outward (center piece scales up) and reassembles when scrolling back up.
+  `#intro` (sticky, ~220vh) + `.lp` pieces using `--dx/--dy/--r/--s` custom props.
+- Beer glass fixed bottom-right: fills from empty to full with page scroll progress,
+  drains when scrolling up; foam appears after the first bit of fill; small rising bubbles.
+- Hero photo slow parallax/zoom + darkening on scroll; sections and menu rows rise in;
+  photos unveil with clip-path; space photos staggered.
+- Must respect prefers-reduced-motion and degrade to a static page where
+  `animation-timeline` is unsupported.
+
+## Infrastructure decisions
+- Zero-cost goal: only expense should be the domain.
+- Hosting: Cloudflare Pages (free, commercial use allowed). NOT Vercel Hobby — its terms
+  are non-commercial only, and this is a business site.
+- Domain: register under the friend's account, not mine. .com → buy on Cloudflare
+  Registrar (cheapest, DNS automatic). .kr / .co.kr → Cloudflare doesn't sell these;
+  buy at Gabia/Whois/Cafe24 and point nameservers to Cloudflare. Check renewal price.
+- Email: Cloudflare Email Routing (free forwarding) unless they need to send from the
+  domain (then Google Workspace / Naver Works, paid).
+- Static site is enough; no backend.
+
+## Korea-specific priorities
+- 네이버 스마트플레이스 matters more than the website for discovery — friend should register
+  it; the site's address field should link to it.
+- 카카오맵 place registration (free).
+- Instagram is likely the main marketing channel; the site is a branding page + link hub.
+- Reservations: 네이버 예약 (free basic, fee if taking Naver Pay) or 캐치테이블 (paid).
+
+## Deploy checklist
+1. Get real info from the friend (name, menu/prices, hours, address, original photos/logo).
+2. Clean up code (inline styles → CSS file is optional), convert photos to WebP.
+3. GitHub repo → connect to Cloudflare Pages (no build command, output dir `/`).
+4. Buy domain (friend's account) → add custom domain in Pages (HTTPS is automatic).
+5. OG meta tags with absolute image URL so KakaoTalk/Instagram link previews look good.
+6. Register with 네이버 서치어드바이저 (ownership + sitemap) and Google Search Console.
+7. Link the site from 스마트플레이스, Instagram bio; link 네이버 예약 from the site.
+8. Decide how menu updates happen — maybe move the menu to a Notion page / Google Sheet
+   the friend can edit, if frequent changes would make me the bottleneck.
+
+## Not done yet
+- A separate fixed-width mobile mockup existed in the canvas but was static; the real
+  page is responsive, so just make sure index.html looks right at phone width.
+- Map area is an empty placeholder box.
+- All buttons link to `#` anchors — wire up real URLs.
