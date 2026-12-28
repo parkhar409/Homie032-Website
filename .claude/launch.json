@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bar-website",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8432", "--bind", "127.0.0.1", "--directory", "bar-website"],
+      "port": 8432
+    }
+  ]
+}

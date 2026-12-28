@@ -13,7 +13,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&amp;family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
 <style>
-body{margin:0;background:#0E0D0B}
+body{margin:0;background:#0E0D0B;word-break:keep-all;-webkit-text-size-adjust:100%}
+.lp{position:absolute;inset:0;background:url('images/logo.png') center/100% 100% no-repeat}
+.footer-in{padding-right:128px!important}
+.map-ph{background-color:#1D1A14;background-image:linear-gradient(rgba(237,230,216,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(237,230,216,.045) 1px,transparent 1px);background-size:44px 44px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+@media (max-width: 640px){
+.nav{padding:20px 24px!important}
+.nav-links a:not(.nav-cta){display:none}
+.nav-cta{padding:10px 18px!important;font-size:14px}
+#top{height:640px!important}
+#top > div:last-child{padding:0 24px 64px!important;gap:18px!important}
+.hero-h1{font-size:46px!important}
+.hero-lead{font-size:16px!important}
+section h2{font-size:32px!important}
+#about,#menu > div,#space,#visit > div{padding:88px 24px!important;gap:40px!important}
+.map-ph{min-height:240px!important;flex-basis:100%!important}
+.footer-in{padding:32px 96px 32px 24px!important;flex-direction:column}
+}
 a{color:#E2B06E}a:hover{color:#F3CE96}
 @keyframes dc-intro{from{opacity:0;transform:translateY(28px)}}
 @keyframes dc-rise{from{opacity:0;transform:translateY(56px)}}
@@ -48,7 +65,7 @@ a{color:#E2B06E}a:hover{color:#F3CE96}
 .bub:nth-child(3){animation-delay:1.8s}
 }
 @media (max-width: 640px){.beer{transform:scale(.72);transform-origin:100% 100%}}
-@keyframes dc-spread{to{transform:translate(calc(var(--dx) * 320%), calc(var(--dy) * 320%)) rotate(var(--r)) scale(var(--s));opacity:0}}
+@keyframes dc-spread{to{transform:translate(calc(var(--dx) * 107%), calc(var(--dy) * 107%)) rotate(var(--r)) scale(var(--s));opacity:0}}
 @keyframes dc-fadeout{to{opacity:0;transform:translateY(-24px)}}
 @keyframes dc-logo-in{from{opacity:0;transform:scale(.86)}}
 @keyframes dc-hint{50%{transform:translateY(6px)}}
@@ -81,14 +98,14 @@ a{color:#E2B06E}a:hover{color:#F3CE96}
 </div>
 
 <header style="position: absolute; top: min(220vh, 1800px); left: 0; right: 0; z-index: 2">
-<nav style="max-width: 1280px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<nav class="nav" style="max-width: 1280px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="#top" style="font-family: 'Nanum Myeongjo', serif; font-weight: 800; font-size: 22px; letter-spacing: 0.08em; color: #EDE6D8; text-decoration: none">[바 이름]</a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
+<div class="nav-links" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
 <a href="#about" style="color: #EDE6D8; text-decoration: none">소개</a>
 <a href="#menu" style="color: #EDE6D8; text-decoration: none">메뉴</a>
 <a href="#space" style="color: #EDE6D8; text-decoration: none">공간</a>
 <a href="#visit" style="color: #EDE6D8; text-decoration: none">오시는 길</a>
-<a href="#visit" style="background: #E2B06E; color: #17130C; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 999px">예약하기</a>
+<a href="#visit" class="nav-cta" style="background: #E2B06E; color: #17130C; text-decoration: none; font-weight: 700; padding: 12px 22px; border-radius: 999px">예약하기</a>
 </div>
 </nav>
 </header>
@@ -96,15 +113,15 @@ a{color:#E2B06E}a:hover{color:#F3CE96}
 <section id="intro" style="height: min(220vh, 1800px); position: relative">
 <div style="position: sticky; top: 0; height: min(100vh, 900px); overflow: clip; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px">
 <div class="logo-wrap" role="img" aria-label="[바 이름] 로고: 맥주와 병을 든 다섯 친구 일러스트" style="position: relative; width: min(60vmin, 440px); aspect-ratio: 1 / 1">
-<div class="lp" style="position: absolute; left: 0%; top: 0%; width: 33.34%; height: 33.34%; background-image: url('images/logo.png'); background-size: 300% 300%; background-position: 0% 0%; --dx: -1; --dy: -1; --r: -24deg; --s: 1.2"></div>
-<div class="lp" style="position: absolute; left: 33.33%; top: 0%; width: 33.34%; height: 33.34%; background-image: url('images/logo.png'); background-size: 300% 300%; background-position: 50% 0%; --dx: 0; --dy: -1.3; --r: 12deg; --s: 1.2"></div>
-<div class="lp" style="position: absolute; left: 66.66%; top: 0%; width: 33.34%; height: 33.34%; background-image: url('images/logo.png'); background-size: 300% 300%; background-position: 100% 0%; --dx: 1; --dy: -1; --r: 28deg; --s: 1.2"></div>
-<div class="lp" style="position: absolute; left: 0%; top: 33.33%; width: 33.34%; height: 33.34%; background-image: url('images/logo.png'); background-size: 300% 300%; background-position: 0% 50%; --dx: -1.4; --dy: 0; --r: -10deg; --s: 1.2"></div>
-<div class="lp" style="position: absolute; left: 33.33%; top: 33.33%; width: 33.34%; height: 33.34%; background-image: url('images/logo.png'); background-size: 300% 300%; background-position: 50% 50%; --dx: 0; --dy: 0; --r: 0deg; --s: 2.4"></div>
-<div class="lp" style="position: absolute; left: 66.66%; top: 33.33%; width: 33.34%; height: 33.34%; background-image: url('images/logo.png'); background-size: 300% 300%; background-position: 100% 50%; --dx: 1.4; --dy: 0; --r: 14deg; --s: 1.2"></div>
-<div class="lp" style="position: absolute; left: 0%; top: 66.66%; width: 33.34%; height: 33.34%; background-image: url('images/logo.png'); background-size: 300% 300%; background-position: 0% 100%; --dx: -1; --dy: 1; --r: 22deg; --s: 1.2"></div>
-<div class="lp" style="position: absolute; left: 33.33%; top: 66.66%; width: 33.34%; height: 33.34%; background-image: url('images/logo.png'); background-size: 300% 300%; background-position: 50% 100%; --dx: 0; --dy: 1.3; --r: -16deg; --s: 1.2"></div>
-<div class="lp" style="position: absolute; left: 66.66%; top: 66.66%; width: 33.34%; height: 33.34%; background-image: url('images/logo.png'); background-size: 300% 300%; background-position: 100% 100%; --dx: 1; --dy: 1; --r: -26deg; --s: 1.2"></div>
+<div class="lp" style="clip-path: inset(0 66.27% 66.27% 0); transform-origin: 16.67% 16.67%; --dx: -1; --dy: -1; --r: -24deg; --s: 1.2"></div>
+<div class="lp" style="clip-path: inset(0 32.93% 66.27% 32.93%); transform-origin: 50% 16.67%; --dx: 0; --dy: -1.3; --r: 12deg; --s: 1.2"></div>
+<div class="lp" style="clip-path: inset(0 0 66.27% 66.27%); transform-origin: 83.33% 16.67%; --dx: 1; --dy: -1; --r: 28deg; --s: 1.2"></div>
+<div class="lp" style="clip-path: inset(32.93% 66.27% 32.93% 0); transform-origin: 16.67% 50%; --dx: -1.4; --dy: 0; --r: -10deg; --s: 1.2"></div>
+<div class="lp" style="clip-path: inset(32.93% 32.93% 32.93% 32.93%); transform-origin: 50% 50%; --dx: 0; --dy: 0; --r: 0deg; --s: 2.4"></div>
+<div class="lp" style="clip-path: inset(32.93% 0 32.93% 66.27%); transform-origin: 83.33% 50%; --dx: 1.4; --dy: 0; --r: 14deg; --s: 1.2"></div>
+<div class="lp" style="clip-path: inset(66.27% 66.27% 0 0); transform-origin: 16.67% 83.33%; --dx: -1; --dy: 1; --r: 22deg; --s: 1.2"></div>
+<div class="lp" style="clip-path: inset(66.27% 32.93% 0 32.93%); transform-origin: 50% 83.33%; --dx: 0; --dy: 1.3; --r: -16deg; --s: 1.2"></div>
+<div class="lp" style="clip-path: inset(66.27% 0 0 66.27%); transform-origin: 83.33% 83.33%; --dx: 1; --dy: 1; --r: -26deg; --s: 1.2"></div>
 </div>
 <div class="intro-fade" style="display: flex; flex-direction: column; align-items: center; gap: 20px">
 <p style="margin: 0; font-family: 'Nanum Myeongjo', serif; font-weight: 800; font-size: 26px; letter-spacing: 0.12em">[바 이름]</p>
@@ -118,8 +135,8 @@ a{color:#E2B06E}a:hover{color:#F3CE96}
 <div style="position: absolute; inset: 0; background: rgba(10,9,7,0.55)"></div>
 <div style="position: relative; height: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 96px; gap: 24px">
 <p style="margin: 0; font-size: 14px; letter-spacing: 0.3em; color: #E2B06E">DRAFT BEER · BAR</p>
-<h1 style="margin: 0; font-family: 'Nanum Myeongjo', serif; font-weight: 800; font-size: 76px; line-height: 1.15; max-width: 760px">불을 낮추고,<br>한 잔.</h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.7; color: #D8D0C0; max-width: 520px">[동네]의 작은 생맥주 바. 탭에서 바로 따른 맥주와 테이블마다 켜지는 작은 불빛.</p>
+<h1 class="hero-h1" style="margin: 0; font-family: 'Nanum Myeongjo', serif; font-weight: 800; font-size: 76px; line-height: 1.15; max-width: 760px">불을 낮추고,<br>한 잔.</h1>
+<p class="hero-lead" style="margin: 0; font-size: 19px; line-height: 1.7; color: #D8D0C0; max-width: 520px">[동네]의 작은 생맥주 바. 탭에서 바로 따른 맥주와 테이블마다 켜지는 작은 불빛.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px">
 <a href="#visit" style="background: #E2B06E; color: #17130C; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 28px; border-radius: 999px">네이버로 예약</a>
 <a href="#visit" style="border: 1px solid rgba(237,230,216,0.5); color: #EDE6D8; text-decoration: none; font-size: 16px; padding: 15px 27px; border-radius: 999px">인스타그램</a>
@@ -131,8 +148,8 @@ a{color:#E2B06E}a:hover{color:#F3CE96}
 <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 24px">
 <p style="margin: 0; font-size: 14px; letter-spacing: 0.3em; color: #E2B06E">ABOUT</p>
 <h2 style="margin: 0; font-family: 'Nanum Myeongjo', serif; font-weight: 700; font-size: 44px; line-height: 1.35">카운터에 앉으면,<br>바텐더가 보이는 거리.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.9; color: #B9B0A0">[바 소개 문구 — 어떤 맥주를, 어떤 마음으로 따르는지. 2~3문장이면 충분해요.]</p>
-<p style="margin: 0; font-size: 17px; line-height: 1.9; color: #B9B0A0">[사장님 한마디 또는 바의 이름에 담긴 이야기.]</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.9; color: #B9B0A0">매일 탭 라인을 닦고 온도를 맞춰, 한 잔씩 천천히 따릅니다. 긴 리스트 대신 지금 가장 맛있는 몇 가지만 올려 둡니다.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.9; color: #B9B0A0">퇴근길에 혼자 들러도 어색하지 않은 곳, 카운터 너머로 이야기가 오가는 동네 바를 만들고 싶었어요.</p>
 </div>
 <div style="flex: 1 1 420px">
 <img src="images/pour.jpg" alt="스테인리스 바 뒤에서 탭으로 맥주를 따르는 바텐더" style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; border-radius: 6px; display: block">
@@ -145,27 +162,28 @@ a{color:#E2B06E}a:hover{color:#F3CE96}
 <div style="display: flex; flex-direction: column; gap: 16px">
 <p style="margin: 0; font-size: 14px; letter-spacing: 0.3em; color: #E2B06E">MENU</p>
 <h2 style="margin: 0; font-family: 'Nanum Myeongjo', serif; font-weight: 700; font-size: 44px">오늘의 탭</h2>
+<p style="margin: 0; font-size: 13px; color: #A89F8C">※ 예시 메뉴입니다. 실제 메뉴와 가격으로 바뀔 예정이에요.</p>
 </div>
 <a href="#menu" style="font-size: 16px">전체 메뉴 보기 →</a>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px">
 <div style="display: flex; flex-direction: column; gap: 20px">
 <h3 style="margin: 0; font-size: 18px; font-weight: 700; padding-bottom: 14px; border-bottom: 1px solid #3A342A">생맥주</h3>
-<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 16px"><span>[맥주 이름]</span><span style="color: #E2B06E">[가격]</span></div>
-<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 16px"><span>[맥주 이름]</span><span style="color: #E2B06E">[가격]</span></div>
-<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 16px"><span>[맥주 이름]</span><span style="color: #E2B06E">[가격]</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 16px"><span>하우스 라거</span><span style="color: #E2B06E">7,000</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 16px"><span>바이젠</span><span style="color: #E2B06E">8,000</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 16px"><span>세션 IPA</span><span style="color: #E2B06E">8,500</span></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 20px">
 <h3 style="margin: 0; font-size: 18px; font-weight: 700; padding-bottom: 14px; border-bottom: 1px solid #3A342A">위스키 · 칵테일</h3>
-<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 16px"><span>[메뉴 이름]</span><span style="color: #E2B06E">[가격]</span></div>
-<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 16px"><span>[메뉴 이름]</span><span style="color: #E2B06E">[가격]</span></div>
-<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 16px"><span>[메뉴 이름]</span><span style="color: #E2B06E">[가격]</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 16px"><span>하이볼</span><span style="color: #E2B06E">9,000</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 16px"><span>진토닉</span><span style="color: #E2B06E">10,000</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 16px"><span>위스키 (글라스)</span><span style="color: #E2B06E">12,000~</span></div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 20px">
 <h3 style="margin: 0; font-size: 18px; font-weight: 700; padding-bottom: 14px; border-bottom: 1px solid #3A342A">안주</h3>
-<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 16px"><span>[안주 이름]</span><span style="color: #E2B06E">[가격]</span></div>
-<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 16px"><span>[안주 이름]</span><span style="color: #E2B06E">[가격]</span></div>
-<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 16px"><span>[안주 이름]</span><span style="color: #E2B06E">[가격]</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 16px"><span>감자튀김</span><span style="color: #E2B06E">9,000</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 16px"><span>소시지 플래터</span><span style="color: #E2B06E">16,000</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; font-size: 16px"><span>치즈 & 올리브</span><span style="color: #E2B06E">14,000</span></div>
 </div>
 </div>
 </div>
@@ -204,12 +222,12 @@ a{color:#E2B06E}a:hover{color:#F3CE96}
 <a href="#visit" style="border: 1px solid #5A5244; color: #EDE6D8; text-decoration: none; font-size: 15px; padding: 13px 21px; border-radius: 999px">인스타그램</a>
 </div>
 </div>
-<div data-picture-slot style="flex: 1 1 480px; min-height: 420px; background: #221F18; border: 1px solid #3A342A; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #A89F8C; font-size: 15px">지도 캡처</div>
+<div data-picture-slot class="map-ph" style="flex: 1 1 480px; min-height: 420px; border: 1px solid #3A342A; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #A89F8C; font-size: 15px; text-align: center; padding: 24px; box-sizing: border-box"><svg width="34" height="44" viewBox="0 0 34 44" fill="none" aria-hidden="true"><path d="M17 43s15-14.2 15-26A15 15 0 0 0 2 17c0 11.8 15 26 15 26Z" fill="#E2B06E"/><circle cx="17" cy="17" r="5.5" fill="#1D1A14"/></svg><span>주소가 정해지면 여기에 지도가 들어갑니다</span></div>
 </div>
 </section>
 
 <footer style="border-top: 1px solid #2A261E">
-<div style="max-width: 1280px; margin: 0 auto; padding: 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #A89F8C">
+<div class="footer-in" style="max-width: 1280px; margin: 0 auto; padding: 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #A89F8C">
 <span style="font-family: 'Nanum Myeongjo', serif; font-weight: 800; letter-spacing: 0.08em; color: #EDE6D8">[바 이름]</span>
 <span>미성년자에게는 주류를 판매하지 않습니다.</span>
 </div>
