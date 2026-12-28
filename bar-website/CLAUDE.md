@@ -30,8 +30,10 @@ screenshot — replace with the original file when I get it).
   (생맥주 / 위스키·칵테일 / 안주) → 공간 ("Warm wood, low light." — wood + lamp-glow photos from the bar's own Naver listing, one large feature + two) → 오시는 길 (hours, address, map,
   네이버 지도 / 카카오맵 / 인스타그램 buttons) → footer (미성년자 주류 판매 금지 notice).
 - Primary CTA was meant to be 네이버 예약, but the listing has no booking set up yet, so the nav
-  CTA is 전화 예약 (tel:) and the hero's primary button opens the Naver place. Swap in the
-  네이버 예약 link once the friend enables it.
+  CTA is Call to Book (tel:). Swap in the 네이버 예약 link once the friend enables it.
+- Hero links are round logo buttons: Naver (green N, opens the place) and Instagram (brand
+  gradient glyph), each with a screen-reader label. The Visit section's 네이버 지도 / 카카오맵 /
+  인스타그램 buttons stay as Korean text buttons.
 - Hero copy was written as a placeholder; the friend may change it.
 - Photos: use only, and all of, the bar's own photos from its Naver listing (8 business-uploaded
   images: 7 in the photo strip + 1 in the menu-image slot; no visitor review photos). Hero = lamp
