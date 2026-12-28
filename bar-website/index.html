@@ -28,7 +28,7 @@ body{margin:0;background:#0E0D0B;word-break:keep-all;-webkit-text-size-adjust:10
 .slide{flex:0 0 100%;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
 .slide img{width:100%;aspect-ratio:3 / 2;object-fit:cover;display:block}
 .ss-btn,.ss-dots{display:none}
-.slideshow.ready .ss-btn{display:flex;align-items:center;justify-content:center;position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(237,230,216,.35);background:rgba(14,13,11,.55);color:#EDE6D8;font-size:22px;line-height:1;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,border-color .2s}
+.slideshow.ready .ss-btn{display:flex;align-items:center;justify-content:center;position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid rgba(237,230,216,.35);background:rgba(14,13,11,.7);color:#EDE6D8;font-size:22px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s}
 .slideshow.ready .ss-btn:hover{background:rgba(14,13,11,.8);border-color:#E2B06E}
 .ss-prev{left:calc(14% - 24px)}.ss-next{right:calc(14% - 24px)}
 .slideshow.ready .slides{display:block;overflow:hidden;scroll-snap-type:none;border-radius:0;box-shadow:none;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
@@ -62,7 +62,7 @@ a{color:#E2B06E}a:hover{color:#F3CE96}
 @keyframes dc-intro{from{opacity:0;transform:translateY(28px)}}
 @keyframes dc-rise{from{opacity:0;transform:translateY(56px)}}
 @keyframes dc-fade{from{opacity:0}}
-@keyframes dc-unveil{from{clip-path:inset(22% 0 0 0);transform:translateY(32px)}}
+@keyframes dc-unveil{from{opacity:0;transform:translateY(24px)}}
 @keyframes dc-drift{to{transform:translateY(16%) scale(1.1)}}
 @keyframes dc-dim{to{background-color:rgba(10,9,7,0.9)}}
 @media (prefers-reduced-motion: no-preference){
@@ -74,7 +74,7 @@ a{color:#E2B06E}a:hover{color:#F3CE96}
 #top{view-timeline:--hero block}
 #top > img{animation:dc-drift linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
 #top > img + div{animation:dc-dim linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
-#about > div > *,#menu h2,#menu h3,#menu h3 ~ div,#menu a,#space h2,#space p,#space .slideshow,#visit h2,#visit p,#visit a,#visit [data-picture-slot]{animation:dc-rise linear both;animation-timeline:view();animation-range:entry 5% cover 28%}
+#about > div > *,#menu h2,#menu h3,#menu h3 ~ div,#menu a,#space h2,#space p,#space .slideshow,#visit h2,#visit p,#visit a{animation:dc-rise linear both;animation-timeline:view();animation-range:entry 5% cover 28%}
 #about img{animation:dc-unveil linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
 @media (max-width: 760px), (hover: none){
 #top > img,#top > img + div{animation:none}
@@ -101,7 +101,7 @@ a{color:#E2B06E}a:hover{color:#F3CE96}
 @keyframes dc-logo-in{from{opacity:0;transform:scale(.86)}}
 @keyframes dc-hint{50%{transform:translateY(6px)}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.logo-btn{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;box-sizing:border-box;border:1px solid rgba(226,176,110,.6);color:#E2B06E!important;background:rgba(14,13,11,.25);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease}
+.logo-btn{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;box-sizing:border-box;border:1px solid rgba(226,176,110,.6);color:#E2B06E!important;background:rgba(14,13,11,.4);transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease}
 .logo-btn svg{width:30px;height:30px;display:block}
 .logo-btn:hover{transform:translateY(-2px);background:#E2B06E;border-color:#E2B06E;color:#17130C!important}
 .logo-btn:focus-visible{outline:2px solid #E2B06E;outline-offset:3px}
@@ -321,7 +321,7 @@ body{timeline-scope:--intro}
 <a href="https://www.instagram.com/_homie032/" target="_blank" rel="noopener" style="border: 1px solid #5A5244; color: #EDE6D8; text-decoration: none; font-size: 15px; padding: 13px 21px; border-radius: 999px">인스타그램</a>
 </div>
 </div>
-<div data-picture-slot class="map-ph" style="flex: 1 1 480px; min-height: 420px; border: 1px solid #3A342A; border-radius: 6px; position: relative; overflow: hidden"><iframe title="호미032 위치 지도" src="https://www.openstreetmap.org/export/embed.html?bbox=126.6484%2C37.4422%2C126.6564%2C37.4462&amp;layer=mapnik&amp;marker=37.4442269%2C126.652396" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: invert(.9) hue-rotate(180deg) saturate(.6) brightness(.95)"></iframe></div>
+<div data-picture-slot class="map-ph" style="flex: 1 1 480px; min-height: 420px; border: 1px solid #3A342A; border-radius: 6px; position: relative; overflow: hidden; contain: paint"><iframe title="호미032 위치 지도" src="https://www.openstreetmap.org/export/embed.html?bbox=126.6484%2C37.4422%2C126.6564%2C37.4462&amp;layer=mapnik&amp;marker=37.4442269%2C126.652396" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: invert(.9) hue-rotate(180deg) saturate(.6) brightness(.95); transform: translateZ(0); will-change: transform"></iframe></div>
 </div>
 </section>
 
@@ -458,6 +458,12 @@ body{timeline-scope:--intro}
   ss.addEventListener('focusin', stop);
   ss.addEventListener('focusout', start);
   addEventListener('resize', () => render(false));
+  let scrollIdle = null;                      // hold autoplay while the page is scrolling
+  addEventListener('scroll', () => {
+    if (!timer) return;
+    stop(); clearTimeout(scrollIdle);
+    scrollIdle = setTimeout(start, 600);
+  }, { passive: true });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); }, { threshold: 0.4 }).observe(ss);
 
   ss.classList.add('ready');

@@ -63,11 +63,15 @@ screenshot — replace with the original file when I get it).
   invisibly), with arrows, dots, arrow keys, swipe/drag, tap-a-side-photo, and 5s autoplay
   (only while on screen; pauses on hover/focus; off for reduced motion). Small inline script;
   without JS it falls back to a plain scroll-snap strip. A deliberate exception to "no JS".
-- Photo reveals don't zoom: an earlier scale(1.14) made neighbouring photos overlap mid-scroll.
+- Photo reveals are only fade + small rise: no zoom (neighbours overlapped) and no clip-path wipe
+  (the top of the photo looked cut off for a moment).
 - Phones / touch screens (max-width 760px or hover:none): no hero drift and no photo wipe-ins,
   only a soft opacity fade — address-bar resizing made those image animations jump. Photos are
   not lazy-loaded (page is ~1 MB) so slideshow photos never pop in mid-slide.
 - Slideshow swipe only starts on a clearly sideways move; a browser-cancelled touch snaps back.
+  Autoplay holds while the page is scrolling.
+- Keep scrolling cheap around Space/Visit: the darkened map iframe doesn't animate and sits on its
+  own layer (contain: paint, translateZ); no backdrop-filter blurs on buttons over photos.
 
 ## Infrastructure decisions
 - Zero-cost goal: only expense should be the domain.
